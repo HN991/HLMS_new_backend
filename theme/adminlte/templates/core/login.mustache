@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{{sitename}}</title>
+    {{{ output.standard_head_html }}}
+    <link rel="stylesheet" href="{{{ config.wwwroot }}}/theme/adminlte/style/adminlte.min.css">
+</head>
+<body class="login-page">
+    <div class="login-box">
+        <div class="login-logo">
+            <a href="{{{ config.wwwroot }}}"><b>{{sitename}}</b></a>
+        </div>
+        <div class="card">
+            <div class="card-body login-card-body">
+                {{{ output.main_content }}}
+            </div>
+        </div>
+    </div>
+    {{{ output.standard_end_of_body_html }}}
+</body>
+</html>

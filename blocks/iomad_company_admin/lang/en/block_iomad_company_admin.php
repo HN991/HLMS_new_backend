@@ -870,3 +870,18 @@ $string['used'] = 'Used';
 $string['userid'] = 'User ID';
 $string['validlength'] = 'Valid length';
 $string['validto'] = 'Valid to';
+$string['companyname'] = 'Company name';
+$string['customrequiredmsg'] = 'Please enter your company name.';
+$string['companyshortname'] = 'Company short name';
+$string['customrequiredmsg_shortname'] = 'Please enter the company short name.';
+$string['companycode'] = 'Company code';
+$string['companycode_help'] = 'A unique code to identify the company. This is used internally.';
+$string['customrequiredmsg_code'] = 'Please enter the company code.';
+$string['customrequiredmsg_address'] = 'Please enter the address.';
+$string['companycity'] = 'City';
+$string['customrequiredmsg_city'] = 'Please enter the city.';
+$string['companyregion'] = 'Region';
+$string['postcode'] = 'Postcode';
+$string['customrequiredmsg_country'] = 'Please select a country.';
+
+
