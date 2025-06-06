@@ -103,7 +103,7 @@ class department_display_form extends company_moodleform {
                 $subdepartmenthtml .= '<input type = "checkbox" name = "departmentids[]" value="'.
                                        $key.'" /> '.$value.'<br>';
             }
-        }       
+        }
 
         if (count($departmentslist) == 1) {
             $mform->addElement('html', "<h3>" . get_string('nodepartments', 'block_iomad_company_admin') . "</h3><br>");

@@ -883,5 +883,13 @@ $string['customrequiredmsg_city'] = 'Please enter the city.';
 $string['companyregion'] = 'Region';
 $string['postcode'] = 'Postcode';
 $string['customrequiredmsg_country'] = 'Please select a country.';
+$string['fullnamedepartment'] = 'Department name';
+$string['missingfullnamedepartment'] = 'Please enter the department name.';
+$string['helptext_fullnamedepartment'] = 'Enter the full official name of the department.';
+$string['shortnamedepartment'] = 'Department short name';
+$string['missingshortnamedepartment'] = 'Please enter the department short name.';
+$string['helptext_shortnamedepartment'] = 'A short name used internally to identify the department.';
+
+
 
 

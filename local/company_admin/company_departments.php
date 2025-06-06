@@ -57,7 +57,7 @@ if ($returnurl) {
 $linktext = get_string('editdepartment', 'block_iomad_company_admin');
 
 // Set the url.
-$linkurl = new moodle_url('/blocks/iomad_company_admin/company_departments.php');
+$linkurl = new moodle_url('/local/company_admin/company_departments.php');
 
 $PAGE->set_context($companycontext);
 $PAGE->set_url($linkurl);
@@ -165,7 +165,7 @@ if ($mform->is_cancelled()) {
 // Parameter is name of proper select form element.
 $PAGE->requires->js_call_amd('block_iomad_company_admin/department_select', 'init', array('deptid', '', $departmentid));
 
-$mform = new \block_iomad_company_admin\forms\department_display_form($PAGE->url, $companyid, $departmentid, $output, 0, 0, $noticestring);
+$mform = new \local_company_admin\forms\department_display_form($PAGE->url, $companyid, $departmentid, $output, 0, 0, $noticestring);
 
 echo $output->header();
 

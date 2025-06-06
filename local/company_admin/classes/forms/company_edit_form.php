@@ -116,7 +116,7 @@ class company_edit_form extends \company_moodleform {
             $mform->addElement('html', '<div class="alert alert-info">' . get_string('firstcompany', 'block_iomad_company_admin') . '</div>');
         }
 
-        $mform->addElement('html','<div class="card-body">'); 
+        $mform->addElement('html','<div class="card-body">');
 
 
 
@@ -851,8 +851,8 @@ class company_edit_form extends \company_moodleform {
         // Disable the onchange popup.
         $mform->disable_form_change_checker();
         $this->add_action_buttons(true, $submitlabel);
-        $mform->addElement('html','</div>'); 
-        $mform->addElement('html','</div>'); 
+        $mform->addElement('html','</div>');
+        $mform->addElement('html','</div>');
     }
 
     public function get_data() {

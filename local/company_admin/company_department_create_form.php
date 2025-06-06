@@ -49,7 +49,7 @@ iomad::require_capability('block/iomad_company_admin:edit_departments', $company
 
 $departmentlist = new moodle_url('/blocks/iomad_company_admin/company_departments.php', array('deptid' => $departmentid));
 
-$linktext = get_string('editdepartment', 'local_company_admin');
+$linktext = get_string('editdepartment', 'block_iomad_company_admin');
 
 // Set the url.
 $linkurl = new moodle_url('/local/company_admin/company_department_create_form.php');

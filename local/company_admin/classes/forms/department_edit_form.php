@@ -61,40 +61,76 @@ class department_edit_form extends company_moodleform {
             $ignorecurrentbranch = false;
         }
 
-        // Then show the fields about where this block appears.
+        // Determine dynamic header title.
         if (empty($this->department)) {
-            $mform->addElement('header', 'header',
-                                get_string('createdepartment', 'block_iomad_company_admin'));
+            $cardtitle = get_string('createdepartment', 'block_iomad_company_admin');
         } else {
-            $mform->addElement('header', 'header',
-                                get_string('editdepartments', 'block_iomad_company_admin'));
+            $cardtitle = get_string('editdepartments', 'block_iomad_company_admin');
         }
+
+        // Inject dynamic title into AdminLTE card.
+        $mform->addElement('html', '
+            <div class="col-md-12">
+                <div class="card card-primary card-outline mb-4">
+                    <div class="card-header">
+                        <div class="card-title">' . $cardtitle . '</div>
+                    </div>
+        ');
+                  
+        $mform->addElement('html','<div class="card-body">');
+        
+        // if (empty($this->department)) {
+        //     $mform->addElement('header', 'header',
+        //                         get_string('createdepartment', 'block_iomad_company_admin'));
+        // } else {
+        //     $mform->addElement('header', 'header',
+        //                         get_string('editdepartments', 'block_iomad_company_admin'));
+        // }
+
         $mform->addElement('hidden', 'departmentid', $this->departmentid);
         $mform->setType('departmentid', PARAM_INT);
 
         // Display department select html (create only)
-        $mform->addElement('html', '<p>' . get_string('parentdepartment', 'block_iomad_company_admin') . '</p>');
+        // $mform->addElement('html', '<p>' . get_string('parentdepartment', 'block_iomad_company_admin') . '</p>');
+        
         $output->display_tree_selector_form($company, $mform, $this->parentid);
 
-        $mform->addElement('text', 'fullname',
-                            get_string('fullnamedepartment', 'block_iomad_company_admin'),
-                            'maxlength = "254" size = "50"');
-        $mform->addHelpButton('fullname', 'fullnamedepartment', 'block_iomad_company_admin');
-        $mform->addRule('fullname',
-                        get_string('missingfullnamedepartment', 'block_iomad_company_admin'),
-                        'required', null, 'client');
-        $mform->setType('fullname', PARAM_MULTILANG);
+        $fullnamedepartment = '
+        <div class="row mb-3">
+            <label for="id_fullname" class="col-sm-2 col-form-label">
+                ' . get_string('fullnamedepartment', 'block_iomad_company_admin') . '
+                <span data-bs-toggle="tooltip" title="' . get_string('helptext_fullnamedepartment', 'block_iomad_company_admin') . '">
+                    <i class="fas fa-question-circle text-muted ms-1"></i>
+                </span>
+            </label>
+            <div class="col-sm-10">
+                <input type="text" name="fullname" id="id_fullname" class="form-control w-100" maxlength="254" required
+                    oninvalid="this.setCustomValidity(\'' . get_string('missingfullnamedepartment', 'block_iomad_company_admin') . '\')"
+                    oninput="this.setCustomValidity(\'\')">
+            </div>
+        </div>';
+        $mform->addElement('html', $fullnamedepartment);
 
-        $mform->addElement('text', 'shortname',
-                            get_string('shortnamedepartment', 'block_iomad_company_admin'),
-                            'maxlength = "100" size = "20"');
-        $mform->addHelpButton('shortname', 'shortnamedepartment', 'block_iomad_company_admin');
-        $mform->addRule('shortname',
-                         get_string('missingshortnamedepartment', 'block_iomad_company_admin'),
-                         'required', null, 'client');
-        $mform->setType('shortname', PARAM_MULTILANG);
+
+        $id_shortname = '
+        <div class="row mb-3">
+            <label for="id_shortname" class="col-sm-2 col-form-label">
+                ' . get_string('shortnamedepartment', 'block_iomad_company_admin') . '
+                <span data-bs-toggle="tooltip" title="' . get_string('helptext_shortnamedepartment', 'block_iomad_company_admin') . '">
+                    <i class="fas fa-question-circle text-muted ms-1"></i>
+                </span>
+            </label>
+            <div class="col-sm-10">
+                <input type="text" name="shortname" id="id_shortname" class="form-control w-100" maxlength="100" required
+                    oninvalid="this.setCustomValidity(\'' . get_string('missingshortnamedepartment', 'block_iomad_company_admin') . '\')"
+                    oninput="this.setCustomValidity(\'\')">
+            </div>
+        </div>';
+        $mform->addElement('html', $id_shortname);
 
         $this->add_action_buttons();
+        $mform->addElement('html','</div>');
+        $mform->addElement('html','</div>');
     }
 
     public function validation($data, $files) {
