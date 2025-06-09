@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>{{sitename}}</title>
+    {{{ output.standard_head_html }}}
+    <link rel="stylesheet" href="{{{ config.wwwroot }}}/theme/adminlte/style/adminlte.min.css">
+    <link rel="stylesheet" href="{{{ config.wwwroot }}}/theme/adminlte/style/custom.css">
+  </head>
+  <body class="hold-transition login-page">
+    <div class="login-box">
+      <div class="login-logo">
+        <a href="{{{ config.wwwroot }}}"><b>{{sitename}}</b></a>
+      </div>
+      <!-- /.login-logo -->
+      <div class="card">
+        <div class="card-body login-card-body">
+          <p class="login-box-msg">{{#str}} login {{/str}}</p>
+          {{{ output.main_content }}}
+        </div>
+        <!-- /.login-card-body -->
+      </div>
+    </div>
+
+    {{{ output.standard_end_of_body_html }}}
+    <script src="{{{ config.wwwroot }}}/theme/adminlte/javascript/adminlte.min.js"></script>
+  </body>
+</html>
