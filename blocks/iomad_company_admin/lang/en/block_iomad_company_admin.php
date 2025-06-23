@@ -889,6 +889,7 @@ $string['helptext_fullnamedepartment'] = 'Enter the full official name of the de
 $string['shortnamedepartment'] = 'Department short name';
 $string['missingshortnamedepartment'] = 'Please enter the department short name.';
 $string['helptext_shortnamedepartment'] = 'A short name used internally to identify the department.';
+$string['companyusers'] = 'Company users';
 
 
 
