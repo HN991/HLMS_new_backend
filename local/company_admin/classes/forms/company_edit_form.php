@@ -81,12 +81,7 @@ class company_edit_form extends \company_moodleform {
 
         $mform = & $this->_form;
 
-        $mform->addElement('html','<div class="card-body">
-                    <div class="alert alert-primary" role="alert">
-                      A simple primary alert with
-                      <a href="#" class="alert-link">an example link</a>. Give it a click if you
-                      like.
-                    </div>');
+        $mform->addElement('html','<div class="card-body">');
 
         
 
@@ -94,7 +89,7 @@ class company_edit_form extends \company_moodleform {
                 <!--begin::Quick Example-->
                 <div class="card card-primary card-outline mb-4">
                   <!--begin::Header-->
-                  <div class="card-header"><div class="card-title">Quick Example</div></div>
+                  <div class="card-header"><div class="card-title">Company Create</div></div>
                   <!--end::Header-->
                   <!--begin::Form-->');
 
